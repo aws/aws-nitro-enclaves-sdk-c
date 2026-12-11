@@ -2550,6 +2550,7 @@ static int s_aws_nitro_enclaves_kms_client_call_blocking(
         target,
         aws_byte_cursor_from_string(request));
     if (rest_response == NULL) {
+        fprintf(stderr, "Got non-200 answer from KMS: %d\n", AWS_OP_ERR);
         return AWS_OP_ERR;
     }
 
@@ -2566,6 +2567,15 @@ static int s_aws_nitro_enclaves_kms_client_call_blocking(
     int status = AWS_OP_SUCCESS;
     aws_http_message_get_response_status(rest_response->response, &status);
     aws_nitro_enclaves_rest_response_destroy(rest_response);
+
+    if (status != 200) {
+        /* KMS puts the error type and reason in the body. */
+        fprintf(
+            stderr,
+            "Got non-200 answer from KMS: %d: %s\n",
+            status,
+            (*response != NULL && (*response)->len > 0) ? aws_string_c_str(*response) : "(empty body)");
+    }
 
     return status;
 }
@@ -2636,7 +2646,6 @@ static struct aws_kms_decrypt_response *s_kms_get_decrypt_response_from_request(
 
     rc = s_aws_nitro_enclaves_kms_client_call_blocking(client, kms_target_decrypt, request, &response);
     if (rc != 200) {
-        fprintf(stderr, "Got non-200 answer from KMS: %d\n", rc);
         goto finalize;
     }
 
@@ -2765,7 +2774,6 @@ static struct aws_kms_encrypt_response *s_kms_get_encrypt_response_from_request(
 
     rc = s_aws_nitro_enclaves_kms_client_call_blocking(client, kms_target_encrypt, request, &response);
     if (rc != 200) {
-        fprintf(stderr, "Got non-200 answer from KMS: %d\n", rc);
         goto finalize;
     }
 
@@ -2892,7 +2900,6 @@ int aws_kms_generate_data_key_blocking(
 
     rc = s_aws_nitro_enclaves_kms_client_call_blocking(client, kms_target_generate_data_key, request, &response);
     if (rc != 200) {
-        fprintf(stderr, "Got non-200 answer from KMS: %d\n", rc);
         goto err_clean;
     }
 
@@ -2959,7 +2966,6 @@ int aws_kms_generate_random_blocking(
 
     rc = s_aws_nitro_enclaves_kms_client_call_blocking(client, kms_target_generate_random, request, &response);
     if (rc != 200) {
-        fprintf(stderr, "Got non-200 answer from KMS: %d\n", rc);
         goto err_clean;
     }
 
