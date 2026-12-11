@@ -1,3 +1,50 @@
+# 0.4.7
+
+Fixes:
+* kms: Print the KMS error body on a non-200 response, so the error type and reason reach stderr (#169)
+
+# 0.4.6
+
+Fixes:
+* rest: Validate the region before building the endpoint host name
+* rest: Do not clean up pointers jumped over by goto
+* cms: Zero output buffers before parsing enveloped data
+* kms: Reject non-object JSON in EncryptionContext parsing
+* kmstool: Seed the entropy pool unconditionally
+* kmstool-enclave: Fix use-after-free on SetClient region failure
+
+Updates:
+* Add regression tests for the cms parse-error output buffers, the SetClient use-after-free and the EncryptionContext sink
+
+# 0.4.5
+
+Fixes:
+* cms: Reject AES-256-CBC IV with invalid length
+* cms: Fix stack exhaustion in aws_cms_cipher_decrypt()
+
+Updates:
+* Add regression tests for short IV rejection and large ciphertext stack exhaustion
+
+# 0.4.4
+
+Features:
+* rest: Add support for region-specific DNS suffixes
+
+Fixes:
+* kmstool-enclave: json_object_is_type checks wrong variable
+* Containers: Change http to https
+
+Updates:
+* Bump Rust --default-toolchain to 1.92
+
+Docs:
+* Update Encryption-Context doc URL in GenerateDataKey.md
+
+# 0.4.3
+
+Updates:
+* Bump Rust to 1.71
+
 # 0.4.2
 
 Features:
