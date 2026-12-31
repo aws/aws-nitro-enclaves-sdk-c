@@ -29,6 +29,10 @@ string(REPLACE ";" "${AWS_MODULE_DIR};" AWS_MODULE_PATH "${CMAKE_PREFIX_PATH}${A
 # Append that generated list to the module search path
 list(APPEND CMAKE_MODULE_PATH ${AWS_MODULE_PATH})
 
+# aws-c-common 1.x installs its CMake modules under its own package directory and adds them to
+# CMAKE_MODULE_PATH from its config file, so the package has to be found before the includes below.
+find_package(aws-c-common REQUIRED)
+
 include(AwsCFlags)
 include(AwsCheckHeaders)
 include(AwsSharedLibSetup)
